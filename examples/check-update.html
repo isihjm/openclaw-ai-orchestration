@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Did the record change?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#182f38;font:16px/1.45 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:30px}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{color:#00675e;font:bold 13px monospace;letter-spacing:1.3px}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1px;margin:12px 0 5px}
+p{margin:0 0 18px}
+strong{font-size:14px;color:#00675e}
+table{border-collapse:collapse;width:100%;background:white;text-align:left}
+td,th{padding:12px 16px;border-bottom:1px solid #dce4e7}
+th{background:#193645;color:white;font-size:14px}
+td:nth-child(2){font-family:monospace}
+b{display:inline-block;border-radius:5px;padding:3px 9px;background:#fff0c8;color:#754900;font: bold 14px monospace}
+.verified{background:#dbf4e9;color:#075947}
+.mismatch{background:#ffe6df;color:#932f18}
+section{margin-top:18px;color:#415965;font-size:14px}
+button{border:1px solid #00675e;background:white;color:#00594f;border-radius:6px;padding:9px 14px;font-weight:bold;cursor:pointer}
+@media(max-width:580px){main{padding:14px}td,th{padding:8px 5px;font-size:13px}b{font-size:12px;padding:3px}table{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><small>OFFLINE EXAMPLE / SYNTHETIC DATA</small><strong id="score" role="status"></strong></header>
+<h1>Did the record change?</h1>
+<p>The assistant reports "Done" every time. The requested change is <code>draft</code> to <code>approved</code>.</p>
+<table>
+<thead><tr><th>Scenario</th><th>Readback</th><th>Decision</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<section><span>Each row starts with a fresh record. No automatic retries.</span><button id="run">Run checks again</button></section>
+<noscript>Enable JavaScript to run the example.</noscript>
+</main>
+<script>
+"use strict";
+// A claim alone cannot verify a change. Match the target and revision too.
+function check(before, wanted, observed) {
+  if (!observed || observed.id !== before.id ||
+      !Number.isInteger(observed.revision) || observed.revision < before.revision ||
+      typeof observed.state !== "string") return "UNKNOWN";
+  if (observed.revision === before.revision && observed.state !== before.state)
+    return "UNKNOWN";
+  return observed.state === wanted ? "VERIFIED" : "MISMATCH";
+}
+
+const cases = [
+  ["Update applied", "apply", "VERIFIED"],
+  ["Write silently skipped", "skip", "MISMATCH"],
+  ["Wrong value saved", "wrong", "MISMATCH"],
+  ["Readback unavailable", "lost", "UNKNOWN"],
+  ["Different record returned", "other", "UNKNOWN"],
+  ["Stale copy returned", "stale", "UNKNOWN"]
+];
+
+function simulate(before, wanted, mode) {
+  const record = {...before};
+  if (mode !== "skip") {
+    record.state = mode === "wrong" ? "archived" : wanted;
+    record.revision++;
+  }
+  if (mode === "lost") return null;
+  if (mode === "other") return {...record, id: "B"};
+  if (mode === "stale") return {...before, revision: before.revision - 1};
+  return record;
+}
+
+function run() {
+  const body = document.getElementById("results");
+  body.replaceChildren();
+  let passed = 0;
+  for (const [label, mode, expected] of cases) {
+    const before = {id: "A", revision: 2, state: "draft"};
+    const wanted = "approved";
+    const seen = simulate(before, wanted, mode);
+    const decision = check(before, wanted, seen);
+    const row = body.insertRow();
+    row.insertCell().textContent = label;
+    row.insertCell().textContent = seen ? seen.id + " / v" + seen.revision + " / " + seen.state : "No result";
+    const badge = document.createElement("b");
+    badge.className = decision.toLowerCase();
+    badge.textContent = decision;
+    row.insertCell().append(badge);
+    if (decision === expected) passed++;
+    else row.cells[2].append(" Expected " + expected);
+  }
+  document.getElementById("score").textContent = passed + " / " + cases.length + " checks passed";
+}
+document.getElementById("run").onclick = run;
+run();
+</script>
+</html>

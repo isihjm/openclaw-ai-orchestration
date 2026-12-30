@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" font-family="Arial, Noto Sans CJK JP, sans-serif"><title>OpenClaw project workflow</title>
+<rect x="1" y="1" width="1118" height="858" rx="24" fill="#eff4f7" stroke="none" stroke-width="1.5"/>
+<rect x="1" y="1" width="1118" height="119" rx="24" fill="#11283b" stroke="none" stroke-width="1.5"/>
+<rect x="1" y="77" width="1118" height="43" rx="0" fill="#11283b" stroke="none" stroke-width="1.5"/>
+<text x="36" y="41" font-size="17" text-anchor="start" fill="#71e4cd" font-weight="700">OPENCLAW   /   PERSONAL PROJECT</text>
+<text x="36" y="89" font-size="34" text-anchor="start" fill="white" font-weight="700">From request to verified result</text>
+<text x="1082" y="75" font-size="24" text-anchor="end" fill="white" font-weight="700">12 goals   /   40 subgoals</text>
+<rect x="32" y="141" width="1056" height="88" rx="15" fill="white" stroke="#d1dfe6" stroke-width="1.5"/>
+<rect x="52" y="161" width="48" height="48" rx="13" fill="#d9f5ee" stroke="none" stroke-width="1.5"/>
+<text x="76" y="193" font-size="21" text-anchor="middle" fill="#08756f" font-weight="700">01</text>
+<text x="120" y="176" font-size="24" text-anchor="start" fill="#11283b" font-weight="700">Define success</text>
+<text x="120" y="207" font-size="20" text-anchor="start" fill="#415971" font-weight="400">Request ID   /   current files and versions   /   evidence needed to close the task</text>
+<text x="33" y="270" font-size="23" text-anchor="start" fill="#11283b" font-weight="700">02   Choose where to work</text>
+<text x="1084" y="270" font-size="20" text-anchor="end" fill="#415971" font-weight="400">Memory   /   privacy   /   quota</text>
+<path d="M560 229 V285 M200 301 V285 H920 V301 M560 285 V301" stroke="#69829a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M193 292h14l-7 10Z" fill="#69829a"/>
+<path d="M553 292h14l-7 10Z" fill="#69829a"/>
+<path d="M913 292h14l-7 10Z" fill="#69829a"/>
+<rect x="32" y="304" width="336" height="90" rx="14" fill="#dceafe" stroke="none" stroke-width="1.5"/>
+<text x="200" y="340" font-size="23" text-anchor="middle" fill="#1756a2" font-weight="700">Scripts</text>
+<text x="200" y="372" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Routine work</text>
+<rect x="392" y="304" width="336" height="90" rx="14" fill="#cef1e7" stroke="none" stroke-width="1.5"/>
+<text x="560" y="340" font-size="23" text-anchor="middle" fill="#08756f" font-weight="700">Local model</text>
+<text x="560" y="372" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Gemma on the desktop</text>
+<rect x="752" y="304" width="336" height="90" rx="14" fill="#e6e1fa" stroke="none" stroke-width="1.5"/>
+<text x="920" y="340" font-size="23" text-anchor="middle" fill="#5942a1" font-weight="700">Cloud resources</text>
+<text x="920" y="372" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Models and isolated tests</text>
+<path d="M200 394 V412 H920 V394 M560 394 V428" stroke="#69829a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M553 421h14l-7 10Z" fill="#69829a"/>
+<rect x="32" y="433" width="1056" height="88" rx="15" fill="white" stroke="#d1dfe6" stroke-width="1.5"/>
+<rect x="52" y="453" width="48" height="48" rx="13" fill="#d9f5ee" stroke="none" stroke-width="1.5"/>
+<text x="76" y="485" font-size="21" text-anchor="middle" fill="#08756f" font-weight="700">03</text>
+<text x="120" y="468" font-size="24" text-anchor="start" fill="#11283b" font-weight="700">Compare the reply with the actual result</text>
+<text x="120" y="499" font-size="20" text-anchor="start" fill="#415971" font-weight="400">Match the run log to the request   /   read back the destination   /   second review when needed</text>
+<path d="M560 521 V555 M200 555 V538 H920 V555" stroke="#69829a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M193 546h14l-7 10Z" fill="#69829a"/>
+<path d="M553 546h14l-7 10Z" fill="#69829a"/>
+<path d="M913 546h14l-7 10Z" fill="#69829a"/>
+<rect x="32" y="558" width="336" height="90" rx="14" fill="#cef1e7" stroke="none" stroke-width="1.5"/>
+<text x="200" y="594" font-size="23" text-anchor="middle" fill="#08756f" font-weight="700">Verified</text>
+<text x="200" y="626" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Keep the result</text>
+<rect x="392" y="558" width="336" height="90" rx="14" fill="#fce2da" stroke="none" stroke-width="1.5"/>
+<text x="560" y="594" font-size="23" text-anchor="middle" fill="#993a29" font-weight="700">Mismatch</text>
+<text x="560" y="626" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Investigate the cause</text>
+<rect x="752" y="558" width="336" height="90" rx="14" fill="#ffedc5" stroke="none" stroke-width="1.5"/>
+<text x="920" y="594" font-size="23" text-anchor="middle" fill="#805408" font-weight="700">Unknown</text>
+<text x="920" y="626" font-size="19" text-anchor="middle" fill="#11283b" font-weight="400">Hold this action only</text>
+<path d="M200 648 V665 H920 V648 M560 648 V682" stroke="#69829a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M553 673h14l-7 10Z" fill="#69829a"/>
+<rect x="32" y="685" width="1056" height="88" rx="15" fill="white" stroke="#d1dfe6" stroke-width="1.5"/>
+<rect x="52" y="705" width="48" height="48" rx="13" fill="#d9f5ee" stroke="none" stroke-width="1.5"/>
+<text x="76" y="737" font-size="21" text-anchor="middle" fill="#08756f" font-weight="700">04</text>
+<text x="120" y="720" font-size="24" text-anchor="start" fill="#11283b" font-weight="700">Review the original goal</text>
+<text x="120" y="751" font-size="20" text-anchor="start" fill="#415971" font-weight="400">Reports and regular check-ins   /   continue independent work   /   owner decides what to adopt</text>
+<text x="560" y="824" font-size="22" text-anchor="middle" fill="#08756f" font-weight="700">A completed step can still leave the original request open.</text>
+</svg>
